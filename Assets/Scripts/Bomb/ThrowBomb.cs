@@ -15,7 +15,7 @@ public class ThrowBomb : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetMouseButtonDown(0) && canThrow)
+        if (Input.GetKeyDown(KeyCode.Q) && canThrow)
         {
             Throw();
         }

@@ -7,6 +7,7 @@ public class BoomScript : MonoBehaviour
     public float explosionRadius = 5;
     public float explosionForce = 15;
     public float bombLife = 8;
+    public int bombDamage = 40;
 
     public GameObject GFX;
 
@@ -52,6 +53,11 @@ public class BoomScript : MonoBehaviour
                     rb.useGravity = false;
                     rb.linearDamping = 5f;
                     rb.AddExplosionForce(explosionForce * 25, transform.position, explosionRadius);
+                }
+
+                else if (obj.CompareTag("enemy"))
+                {
+                    obj.GetComponent<EnemyHealth>().TakeDamage(bombDamage);
                 }
             }
             Rigidbody thisRB = gameObject.GetComponent<Rigidbody>();

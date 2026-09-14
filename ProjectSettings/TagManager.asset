@@ -9,6 +9,8 @@ TagManager:
   - AntiGravityExplosion
   - GetBigger
   - GetBiggerAntiGravity
+  - enemy
+  - door
   layers:
   - Default
   - TransparentFX
