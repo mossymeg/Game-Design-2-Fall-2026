@@ -5654,6 +5654,83 @@ AudioListener:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4066070384797953174}
   m_Enabled: 1
+--- !u!1001 &2718615158910756300
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 341043658429946373, guid: 059ddd0594ff91d4481344404a13c84a, type: 3}
+      propertyPath: m_IsTrigger
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1691256006041547128, guid: 059ddd0594ff91d4481344404a13c84a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 2.34
+      objectReference: {fileID: 0}
+    - target: {fileID: 1691256006041547128, guid: 059ddd0594ff91d4481344404a13c84a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.54
+      objectReference: {fileID: 0}
+    - target: {fileID: 1691256006041547128, guid: 059ddd0594ff91d4481344404a13c84a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -5.49
+      objectReference: {fileID: 0}
+    - target: {fileID: 2962356678019172126, guid: 059ddd0594ff91d4481344404a13c84a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -5.57
+      objectReference: {fileID: 0}
+    - target: {fileID: 2962356678019172126, guid: 059ddd0594ff91d4481344404a13c84a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 5.54
+      objectReference: {fileID: 0}
+    - target: {fileID: 2962356678019172126, guid: 059ddd0594ff91d4481344404a13c84a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 40.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2962356678019172126, guid: 059ddd0594ff91d4481344404a13c84a, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2962356678019172126, guid: 059ddd0594ff91d4481344404a13c84a, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2962356678019172126, guid: 059ddd0594ff91d4481344404a13c84a, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2962356678019172126, guid: 059ddd0594ff91d4481344404a13c84a, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2962356678019172126, guid: 059ddd0594ff91d4481344404a13c84a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2962356678019172126, guid: 059ddd0594ff91d4481344404a13c84a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2962356678019172126, guid: 059ddd0594ff91d4481344404a13c84a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3784062160405869263, guid: 059ddd0594ff91d4481344404a13c84a, type: 3}
+      propertyPath: m_IsTrigger
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5768829163962153091, guid: 059ddd0594ff91d4481344404a13c84a, type: 3}
+      propertyPath: m_Name
+      value: Checkpoint1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 059ddd0594ff91d4481344404a13c84a, type: 3}
 --- !u!1 &2944679345307841165
 GameObject:
   m_ObjectHideFlags: 0
@@ -5667,6 +5744,7 @@ GameObject:
   - component: {fileID: 7541039691558813975}
   - component: {fileID: 7541039691558813976}
   - component: {fileID: 7541039691558813977}
+  - component: {fileID: 7541039691558813978}
   m_Layer: 0
   m_Name: ButlerPlayerController
   m_TagString: Untagged
@@ -5772,6 +5850,18 @@ MonoBehaviour:
   healthBar: {fileID: 1655860442}
   healthTXT: {fileID: 1733691793}
   redScreenOverlay: {fileID: 1746550824}
+--- !u!114 &7541039691558813978
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2944679345307841165}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc087b9871533bb4287bb771e1b42573, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!20 &7896537269480264409
 Camera:
   m_ObjectHideFlags: 0
@@ -5962,3 +6052,4 @@ SceneRoots:
   - {fileID: 626955687}
   - {fileID: 972859038}
   - {fileID: 1746980047}
+  - {fileID: 2718615158910756300}
