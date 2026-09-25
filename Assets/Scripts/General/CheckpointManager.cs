@@ -4,7 +4,7 @@ public class CheckpointManager : MonoBehaviour
 {
     private void Awake()
     {
-        //ClearCheckpoint();
+        ClearCheckpoint();
         if(PlayerPrefs.HasKey("PlayerCheckpointX"))
         {
             LoadCheckpoint(new Vector3(PlayerPrefs.GetFloat("PlayerCheckpointX"), PlayerPrefs.GetFloat("PlayerCheckpointY"), PlayerPrefs.GetFloat("PlayerCheckpointZ")));
