@@ -14,20 +14,72 @@ public class PlayerHealthManager : MonoBehaviour
     // 1. Add a reference for the full-screen red Image
     public Image redScreenOverlay;
 
+    [Header("Regeneration Settings")]
+    [Tooltip("How many seconds to wait before giving health back.")]
+    public float regenInterval = 15f;
+    [Tooltip("How much health to give back every tick.")]
+    public int regenAmount = 5;
+
+    private float regenTimer;
+
     void Start()
     {
         currentHealth = maxHealth;
         UpdateHealthBar();
+
+        // Initialize the timer
+        regenTimer = 0f;
+    }
+
+    void Update()
+    {
+        HandleHealthRegen();
     }
 
     public void takeDamage(int damage)
     {
         currentHealth -= damage;
+
+        // Optional/Recommended: Reset the timer when taking damage so the player 
+        // has to wait a full 15 seconds after being hit before healing starts.
+        regenTimer = 0f;
+
         UpdateHealthBar();
 
         if (currentHealth <= 0)
         {
             Die();
+        }
+    }
+
+    private void HandleHealthRegen()
+    {
+        // Only run the timer if the player actually needs healing
+        if (currentHealth < maxHealth && currentHealth > 0)
+        {
+            regenTimer += Time.deltaTime;
+
+            if (regenTimer >= regenInterval)
+            {
+                // Heal the player
+                currentHealth += regenAmount;
+
+                // Make sure we don't accidentally exceed max health limits
+                if (currentHealth > maxHealth)
+                {
+                    currentHealth = maxHealth;
+                }
+
+                UpdateHealthBar();
+
+                // Reset the timer for the next 15-second cycle
+                regenTimer = 0f;
+            }
+        }
+        else
+        {
+            // If at max health, keep the timer at 0 so it's ready when they eventually take damage
+            regenTimer = 0f;
         }
     }
 

@@ -17,7 +17,20 @@ public class PlayerController : MonoBehaviour
     private Vector3 moveDirection;
 
     private CharacterController controller;
-    private Transform camera;
+    private new Transform camera;
+
+    [Header("Audio")]
+    [Tooltip("Drag your 'footsteps' AudioSource here.")]
+    public AudioSource footstepsSFX;
+    [Tooltip("Drag your 'gunshot' AudioSource here.")]
+    public AudioSource gunshotSFX;
+
+    [Space]
+    [Range(0.1f, 1f), Tooltip("How frequent the steps are while walking (lower = faster).")]
+    public float walkStepInterval = 0.5f;
+    [Range(0.1f, 1f), Tooltip("How frequent the steps are while sprinting.")]
+    public float sprintStepInterval = 0.3f;
+    private float footstepTimer;
 
     [Header("Movement")]
     [Range(0f, 10f), Tooltip("The target walk speed of the player.")]
@@ -55,6 +68,20 @@ public class PlayerController : MonoBehaviour
 
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
+
+        // Ensure footsteps don't play automatically
+        if (footstepsSFX != null)
+        {
+            footstepsSFX.playOnAwake = false;
+            footstepsSFX.Stop();
+        }
+
+        // Ensure gunshots don't play automatically
+        if (gunshotSFX != null)
+        {
+            gunshotSFX.playOnAwake = false;
+            gunshotSFX.Stop();
+        }
     }
 
     private void Update()
@@ -86,28 +113,75 @@ public class PlayerController : MonoBehaviour
     {
         moveDirection = (camera.forward * verticalInput + camera.right * horizontalInput).normalized;
 
-        if(Input.GetKey(sprintKey)){
+        bool isSprinting = Input.GetKey(sprintKey);
+
+        if (isSprinting)
+        {
             speed = Mathf.Lerp(speed, sprintSpeed, sprintAcceleration * Time.deltaTime);
         }
-        else{
+        else
+        {
             speed = Mathf.Lerp(speed, walkSpeed, sprintAcceleration * Time.deltaTime);
         }
 
+        HandleFootsteps(isSprinting);
+
         moveDirection.y = Gravity();
         moveDirection *= speed;
-        
+
         controller.Move(moveDirection * Time.deltaTime);
     }
-    
+
+    private void HandleFootsteps(bool isSprinting)
+    {
+        if (footstepsSFX == null) return;
+
+        bool isMovingInput = horizontalInput != 0 || verticalInput != 0;
+
+        if (controller.isGrounded && isMovingInput)
+        {
+            footstepTimer += Time.deltaTime;
+
+            float currentInterval = isSprinting ? sprintStepInterval : walkStepInterval;
+
+            if (footstepTimer >= currentInterval)
+            {
+                footstepsSFX.Play();
+                footstepTimer = 0f;
+            }
+        }
+        else
+        {
+            if (footstepsSFX.isPlaying)
+            {
+                footstepsSFX.Stop();
+            }
+
+            footstepTimer = walkStepInterval;
+        }
+    }
+
+    private void HandleShooting()
+    {
+        if (gunshotSFX == null) return;
+
+        // 0 targets the Left Mouse Button
+        if (Input.GetMouseButtonDown(0))
+        {
+            // PlayOneShot is great here because if you click faster than the sound file lasts, 
+            // the sounds will overlap naturally instead of cutting each other off abruptly.
+            gunshotSFX.PlayOneShot(gunshotSFX.clip);
+        }
+    }
 
     private float Gravity()
     {
-        if(controller.isGrounded)
+        if (controller.isGrounded)
         {
             verticalVelocity = -1f;
 
-            if(Input.GetKey(jumpKey) && canJump){
-                //calculates velocity needed to reach desired jump height
+            if (Input.GetKey(jumpKey) && canJump)
+            {
                 verticalVelocity = Mathf.Sqrt(jumpHeight * gravity * 2);
                 canJump = false;
 
@@ -125,11 +199,14 @@ public class PlayerController : MonoBehaviour
     {
         horizontalInput = Input.GetAxisRaw("Horizontal");
         verticalInput = Input.GetAxisRaw("Vertical");
+
+        // Listen for gun input every frame alongside movement data
+        HandleShooting();
     }
 
     IEnumerator JumpDelay(){
         yield return new WaitForSeconds(jumpCooldown);
 
-        canJump = true;
+    canJump = true;
     }
 }
