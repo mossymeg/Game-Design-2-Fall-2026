@@ -11,6 +11,7 @@ TagManager:
   - GetBiggerAntiGravity
   - enemy
   - door
+  - climb
   layers:
   - Default
   - TransparentFX
