@@ -388,5 +388,12 @@ public class PlayerController : MonoBehaviour
                 footstepTimer = 0f;
             }
         }
+
+        //try this
+        else
+        {
+            footstepsSFX.Stop();
+            footstepTimer = 0f;
+        }
     }
 }
