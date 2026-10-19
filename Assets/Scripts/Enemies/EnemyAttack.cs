@@ -9,6 +9,7 @@ public class EnemyAttack : MonoBehaviour
 
     private Transform player;
     private PlayerHealthManager playerHealthRef;
+    public Animator enemyAnimator;
 
     void Start()
     {
@@ -29,6 +30,7 @@ public class EnemyAttack : MonoBehaviour
     private void AttackPlayer()
     {
         playerHealthRef.takeDamage(attackDamage);
+        enemyAnimator.Play("enemyAttack");
     }
 
     private void OnDrawGizmosSelected()

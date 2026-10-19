@@ -11,11 +11,23 @@ public class RayCaster : MonoBehaviour
     public float interactRange;
     public GameObject interactPromptDoor;
 
+    // gun animator reference add
+    [Header("References")]
+    public AudioSource gunshotSFX;
+    public Animator gunAnimator;
+
+    void Start()
+    {
+        
+    }
+
     void Update()
     {
         if (Input.GetMouseButtonDown(0))
         {
             CastRay(shootRange, "shoot");
+            gunshotSFX.Play();
+            gunAnimator.Play("recoil");
         }
 
         if (Input.GetKeyDown(KeyCode.E))

@@ -20,9 +20,9 @@ public class PlayerController : MonoBehaviour
     private CharacterController controller;
     private new Transform camera;
 
-    [Header("Audio")]
+    //[Header("Audio")]
     public AudioSource footstepsSFX;
-    public AudioSource gunshotSFX;
+    //public AudioSource gunshotSFX;
 
     [Space]
     [Range(0.1f, 1f)] public float walkStepInterval = 0.5f;
@@ -96,11 +96,11 @@ public class PlayerController : MonoBehaviour
             footstepsSFX.Stop();
         }
 
-        if (gunshotSFX != null)
+        /*if (gunshotSFX != null)
         {
             gunshotSFX.playOnAwake = false;
             gunshotSFX.Stop();
-        }
+        }*/
 
         // Initialize stamina system to be completely full
         currentStamina = maxStamina;
