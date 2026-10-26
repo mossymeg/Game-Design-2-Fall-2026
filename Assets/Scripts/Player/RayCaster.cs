@@ -15,6 +15,7 @@ public class RayCaster : MonoBehaviour
     [Header("References")]
     public AudioSource gunshotSFX;
     public Animator gunAnimator;
+    public ParticleSystem gunShootParticles;
 
     void Start()
     {
@@ -27,6 +28,7 @@ public class RayCaster : MonoBehaviour
         {
             CastRay(shootRange, "shoot");
             gunshotSFX.Play();
+            gunShootParticles.Play();
             gunAnimator.Play("recoil");
         }
 
