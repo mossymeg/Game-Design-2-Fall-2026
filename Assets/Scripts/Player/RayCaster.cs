@@ -26,6 +26,7 @@ public class RayCaster : MonoBehaviour
     {
         if (Input.GetMouseButtonDown(0))
         {
+            Debug.Log("PEW PEW");
             CastRay(shootRange, "shoot");
             gunshotSFX.Play();
             gunShootParticles.Play();
