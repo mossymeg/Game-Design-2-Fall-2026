@@ -26,15 +26,22 @@ public class NavAIBrain : MonoBehaviour
     {
         agent = GetComponent<NavMeshAgent>();
 
-        // Safety Fallback Check for the Player
-        PlayerController player = FindFirstObjectByType<PlayerController>();
+        if (agent == null)
+        {
+            Debug.LogError($"[NavAIBrain] on {gameObject.name} has no NavMeshAgent!", gameObject);
+            enabled = false;
+            return;
+        }
+
+        // Find the player
+        ThirdPersonController player = FindFirstObjectByType<ThirdPersonController>();
         if (player != null)
         {
             target = player.transform;
         }
         else
         {
-            Debug.LogError($"[NavAIBrain] on {gameObject.name} cannot find a 'PlayerController' in the scene! Ensure your player has this script attached.", gameObject);
+            Debug.LogError($"[NavAIBrain] on {gameObject.name} cannot find a 'ThirdPersonController' in the scene! Ensure your player has this script attached.", gameObject);
         }
 
         // Safety Fallback Check for the Renderer
@@ -49,14 +56,29 @@ public class NavAIBrain : MonoBehaviour
         }
 
         wanderTimer = wanderInterval;
+
+        // Snap onto the nearest NavMesh point if we spawned slightly off it
+        if (!agent.isOnNavMesh)
+        {
+            if (NavMesh.SamplePosition(transform.position, out NavMeshHit startHit, 5f, NavMesh.AllAreas))
+            {
+                agent.Warp(startHit.position);
+            }
+            else
+            {
+                Debug.LogError($"[NavAIBrain] on {gameObject.name} is not near any NavMesh! Bake one or move the enemy onto it.", gameObject);
+                enabled = false;
+            }
+        }
     }
 
     void Update()
     {
-        if (target == null) return; // Stop executing if player wasn't found
+        if (target == null) return;
+        if (!agent.isOnNavMesh) return;
 
         CheckDistance();
-        HandleFlashingLogic(); // Independent evaluation of your custom flashing radius
+        HandleFlashingLogic();
     }
 
     void CheckDistance()

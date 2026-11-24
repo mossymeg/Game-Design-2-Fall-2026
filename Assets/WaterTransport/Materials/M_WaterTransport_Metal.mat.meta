@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: bcbeb8c251182734492d393849a4f567
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 314759
+  packageName: Stylized Ships Pack
+  packageVersion: 1.0
+  assetPath: Assets/WaterTransport/Materials/M_WaterTransport_Metal.mat
+  uploadId: 742650

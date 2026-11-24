@@ -11,7 +11,7 @@ public class LookAtPlayer : MonoBehaviour
 
     private void OnEnable()
     {
-        playerPos = FindFirstObjectByType<PlayerController>().transform;
+        playerPos = FindFirstObjectByType<ThirdPersonController>().transform;
     }
 
     private void Update()

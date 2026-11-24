@@ -11,7 +11,7 @@ public class PlayerHealthManager : MonoBehaviour
     public Slider healthBar;
     public TMP_Text healthTXT;
 
-    // 1. Add a reference for the full-screen red Image
+    // Full-screen red Image shown at low health
     public Image redScreenOverlay;
 
     [Header("Regeneration Settings")]
@@ -19,6 +19,9 @@ public class PlayerHealthManager : MonoBehaviour
     public float regenInterval = 15f;
     [Tooltip("How much health to give back every tick.")]
     public int regenAmount = 5;
+
+    [Header("Debug")]
+    public bool logDamage = true; // turn off once damage is working
 
     private float regenTimer;
 
@@ -38,10 +41,15 @@ public class PlayerHealthManager : MonoBehaviour
 
     public void takeDamage(int damage)
     {
+        if (logDamage)
+        {
+            Debug.Log($"takeDamage called: {damage}, health now {currentHealth - damage}", this);
+        }
+
         currentHealth -= damage;
 
-        // Optional/Recommended: Reset the timer when taking damage so the player 
-        // has to wait a full 15 seconds after being hit before healing starts.
+        // Reset the timer when taking damage so the player
+        // has to wait a full regen interval after being hit before healing starts.
         regenTimer = 0f;
 
         UpdateHealthBar();
@@ -72,7 +80,7 @@ public class PlayerHealthManager : MonoBehaviour
 
                 UpdateHealthBar();
 
-                // Reset the timer for the next 15-second cycle
+                // Reset the timer for the next cycle
                 regenTimer = 0f;
             }
         }
@@ -90,10 +98,26 @@ public class PlayerHealthManager : MonoBehaviour
 
     void UpdateHealthBar()
     {
-        healthBar.value = currentHealth;
-        healthTXT.text = "Current Health: " + currentHealth.ToString();
+        if (healthBar != null)
+        {
+            healthBar.maxValue = maxHealth;
+            healthBar.value = currentHealth;
+        }
+        else
+        {
+            Debug.LogWarning("PlayerHealthManager: healthBar is not assigned.", this);
+        }
 
-        // 2. Check health and toggle the red overlay
+        if (healthTXT != null)
+        {
+            healthTXT.text = "Current Health: " + currentHealth.ToString();
+        }
+        else
+        {
+            Debug.LogWarning("PlayerHealthManager: healthTXT is not assigned.", this);
+        }
+
+        // Check health and toggle the red overlay
         UpdateScreenOverlay();
     }
 

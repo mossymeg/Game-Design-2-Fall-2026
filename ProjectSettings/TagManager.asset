@@ -12,6 +12,11 @@ TagManager:
   - enemy
   - door
   - climb
+  - terrain
+  - water
+  - DogMainChar
+  - jump
+  - raft
   layers:
   - Default
   - TransparentFX
@@ -19,9 +24,9 @@ TagManager:
   - NavMeshSurface
   - Water
   - UI
-  - 
-  - 
-  - 
+  - Boats
+  - Player
+  - AI
   - 
   - 
   - 

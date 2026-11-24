@@ -4,10 +4,14 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using UnityEngine.Audio;
+using UnityEngine.EventSystems;
 using TMPro;
 
 public class MenuManager : MonoBehaviour
 {
+    [Header("Controller Navigation")]
+    public GameObject firstSelectedButton; // optional: button highlighted when the scene loads
+
     [Header("Resolution")]
 
     public List<ResItem> resolutions = new List<ResItem>();
@@ -16,7 +20,7 @@ public class MenuManager : MonoBehaviour
 
     public Toggle fullscreenTog;
 
-    [Header ("Audio")]
+    [Header("Audio")]
 
     public AudioMixer mainMixer;
 
@@ -31,7 +35,13 @@ public class MenuManager : MonoBehaviour
 
     void Start()
     {
-        if (PlayerPrefs.GetInt("FirstTimeOpening") == null)
+        // If we arrived here from the pause menu, make sure time is running again
+        Time.timeScale = 1f;
+
+        StartCoroutine(SelectFirstButton());
+
+        // FIX: GetInt returns an int, so "== null" was never true and this never ran.
+        if (!PlayerPrefs.HasKey("FirstTimeOpening"))
         {
             ResetVolumePrefs();
             UpdateMixerVolume();
@@ -49,12 +59,15 @@ public class MenuManager : MonoBehaviour
         musicSlider.value = PlayerPrefs.GetFloat("MusicSliderValue");
         SFXSlider.value = PlayerPrefs.GetFloat("SFXSliderValue");
 
+        // Make sure the mixer matches the saved values in every scene
+        UpdateMixerVolume();
+
         fullscreenTog.isOn = Screen.fullScreen;
 
         bool foundRes = false;
-        for(int i = 0; i < resolutions.Count; i++)
+        for (int i = 0; i < resolutions.Count; i++)
         {
-            if(Screen.width == resolutions[i].horizontal && Screen.height == resolutions[i].vertical)
+            if (Screen.width == resolutions[i].horizontal && Screen.height == resolutions[i].vertical)
             {
                 foundRes = true;
                 selectedRes = i;
@@ -74,6 +87,18 @@ public class MenuManager : MonoBehaviour
         }
     }
 
+
+    // Waits one frame so the EventSystem is ready, then highlights the chosen button
+    IEnumerator SelectFirstButton()
+    {
+        yield return null;
+
+        if (firstSelectedButton != null && EventSystem.current != null)
+        {
+            EventSystem.current.SetSelectedGameObject(null);
+            EventSystem.current.SetSelectedGameObject(firstSelectedButton);
+        }
+    }
 
     public void PlayPressed()
     {
@@ -156,7 +181,7 @@ public class MenuManager : MonoBehaviour
     {
         selectedRes++;
 
-        if(selectedRes > resolutions.Count - 1)
+        if (selectedRes > resolutions.Count - 1)
         {
             selectedRes = resolutions.Count - 1;
         }
