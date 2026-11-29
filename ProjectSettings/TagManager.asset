@@ -17,6 +17,7 @@ TagManager:
   - DogMainChar
   - jump
   - raft
+  - boss area fight
   layers:
   - Default
   - TransparentFX

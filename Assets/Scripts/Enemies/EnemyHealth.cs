@@ -1,3 +1,4 @@
+using System;
 using TMPro;
 using UnityEngine;
 
@@ -7,7 +8,16 @@ public class EnemyHealth : MonoBehaviour
     public int currentHealth;
     public TMP_Text healthTXT;
 
+    [Header("Behaviour")]
+    public bool destroyOnDeath = true;   // bosses turn this off so they can play a death animation
+    public bool invulnerable;            // while true, damage is ignored
+
+    // Other scripts (like the shark boss) can listen to these
+    public event Action<int> OnDamaged;  // not raised for the killing blow
+    public event Action OnDied;
+
     private bool isDead;
+    public bool IsDead => isDead;
 
     void Start()
     {
@@ -17,7 +27,7 @@ public class EnemyHealth : MonoBehaviour
 
     public void TakeDamage(int damage)
     {
-        if (isDead)
+        if (isDead || invulnerable)
             return;
 
         currentHealth -= damage;
@@ -26,6 +36,10 @@ public class EnemyHealth : MonoBehaviour
         if (currentHealth <= 0)
         {
             Die();
+        }
+        else
+        {
+            OnDamaged?.Invoke(damage);
         }
     }
 
@@ -47,6 +61,11 @@ public class EnemyHealth : MonoBehaviour
     void Die()
     {
         isDead = true;
-        Destroy(gameObject);
+        OnDied?.Invoke();
+
+        if (destroyOnDeath)
+        {
+            Destroy(gameObject);
+        }
     }
 }

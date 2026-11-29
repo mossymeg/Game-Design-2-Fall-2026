@@ -68,9 +68,9 @@ public class ThirdPersonController : MonoBehaviour
     public float barkCooldown = 0.3f;              // set to 0 to allow spamming
 
     [Header("Bark Damage")]
-    public float barkRange = 8f;                   // how far the bark reaches
-    [Range(0f, 1f)] public float barkDamagePercent = 0.2f; // 0.2 = 20% of an enemy's max health
-    public LayerMask barkHitLayers = ~0;           // limit to your enemy layer if you like
+    public float barkRange = 8f;
+    public int barkDamage = 20; // Fixed damage per bark hit
+    public LayerMask barkHitLayers = ~0;
 
     [Header("Underwater Sound")]
     public AudioClip underwaterClip;               // drag your "underwater" clip here
@@ -227,7 +227,7 @@ public class ThirdPersonController : MonoBehaviour
 
             if (enemy != null && alreadyHit.Add(enemy))
             {
-                enemy.TakeDamagePercent(barkDamagePercent);
+                enemy.TakeDamage(barkDamage);
             }
         }
     }
