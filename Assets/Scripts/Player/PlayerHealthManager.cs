@@ -24,6 +24,7 @@ public class PlayerHealthManager : MonoBehaviour
     public bool logDamage = true; // turn off once damage is working
 
     private float regenTimer;
+    private bool isDead;
 
     void Start()
     {
@@ -41,12 +42,16 @@ public class PlayerHealthManager : MonoBehaviour
 
     public void takeDamage(int damage)
     {
+        // Already dead (waiting on the lose screen): ignore further hits
+        if (isDead)
+            return;
+
         if (logDamage)
         {
-            Debug.Log($"takeDamage called: {damage}, health now {currentHealth - damage}", this);
+            Debug.Log($"takeDamage called: {damage}, health now {Mathf.Max(0, currentHealth - damage)}", this);
         }
 
-        currentHealth -= damage;
+        currentHealth = Mathf.Max(0, currentHealth - damage); // never below 0
 
         // Reset the timer when taking damage so the player
         // has to wait a full regen interval after being hit before healing starts.
@@ -56,6 +61,7 @@ public class PlayerHealthManager : MonoBehaviour
 
         if (currentHealth <= 0)
         {
+            isDead = true;
             Die();
         }
     }
@@ -93,7 +99,15 @@ public class PlayerHealthManager : MonoBehaviour
 
     private void Die()
     {
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        if (GameEndManager.Instance != null)
+        {
+            GameEndManager.Instance.ShowLose();
+        }
+        else
+        {
+            // No lose screen in this scene: restart the level as before
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        }
     }
 
     void UpdateHealthBar()

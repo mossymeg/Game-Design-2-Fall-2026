@@ -20,6 +20,9 @@ public class PauseMenu : MonoBehaviour
 
     void Update()
     {
+        if (GameEndManager.IsGameOver)
+            return;
+
         // Safety net: if the panel got closed some other way (a button that only hides it),
         // make sure the game is actually unpaused so the player isn't left frozen.
         if (IsPaused && pausePanel != null && !pausePanel.activeSelf)

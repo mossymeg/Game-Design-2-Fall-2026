@@ -68,9 +68,9 @@ public class ThirdPersonController : MonoBehaviour
     public float barkCooldown = 0.3f;              // set to 0 to allow spamming
 
     [Header("Bark Damage")]
-    public float barkRange = 8f;
-    public int barkDamage = 20; // Fixed damage per bark hit
-    public LayerMask barkHitLayers = ~0;
+    public float barkRange = 8f;                   // how far the bark reaches
+    public int barkDamage = 20;                    // hit points of damage per bark
+    public LayerMask barkHitLayers = ~0;           // limit to your enemy layer if you like
 
     [Header("Underwater Sound")]
     public AudioClip underwaterClip;               // drag your "underwater" clip here
@@ -374,7 +374,7 @@ public class ThirdPersonController : MonoBehaviour
 
     private void Update()
     {
-        if (PauseMenu.IsPaused)
+        if (PauseMenu.IsPaused || GameEndManager.IsGameOver)
             return;
 
         UpdateUnderwaterSound();

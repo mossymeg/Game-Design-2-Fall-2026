@@ -1605,6 +1605,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   firstSelectedButton: {fileID: 1327878457}
+  mainMenuPanel: {fileID: 0}
+  settingsPanel: {fileID: 0}
+  settingsFirstButton: {fileID: 0}
+  settingsOpenButton: {fileID: 0}
   resolutions:
   - horizontal: 1280
     vertical: 720
@@ -1620,6 +1624,7 @@ MonoBehaviour:
   masterSlider: {fileID: 1126106788}
   musicSlider: {fileID: 39384423}
   SFXSlider: {fileID: 904989124}
+  debugSelection: 0
 --- !u!1 &580550961
 GameObject:
   m_ObjectHideFlags: 0
